@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FDFAF7;
+  --rose: #D4537E;
+  --rose-dark: #B8416A;
+  --charcoal: #2C2C2A;
+  --blush: #FBEAF0;
+  --blush-2: #F6DCE5;
+  --muted: #8A8A86;
+  --border: #EFE6E0;
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--blush-2);
+  color: var(--rose-dark);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-dm-sans), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-sans {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.text-rose-accent { color: var(--rose); }
+.bg-rose-accent { background-color: var(--rose); }
+.bg-rose-accent-dark { background-color: var(--rose-dark); }
+.text-charcoal { color: var(--charcoal); }
+.bg-blush { background-color: var(--blush); }
+.bg-blush-2 { background-color: var(--blush-2); }
+.text-muted-warm { color: var(--muted); }
+.border-warm { border-color: var(--border); }
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background: var(--rose);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
