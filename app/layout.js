@@ -1,4 +1,4 @@
-import { Inter, DM_Sans } from 'next/font/google';
+import { Inter, DM_Sans, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
@@ -13,6 +13,14 @@ const dmSans = DM_Sans({
   display: 'swap',
 });
 
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
 export const metadata = {
   title: 'Afrin Ayyubkhan — UI/UX & Product Designer',
   description: 'Portfolio of Afrin Ayyubkhan — UI/UX & Product Designer from Chennai. Designing experiences that feel human.',
@@ -20,7 +28,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${inter.variable} ${dmSans.variable} ${instrumentSerif.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );
