@@ -31,29 +31,33 @@ export default function About() {
         <div className="grid md:grid-cols-12 gap-10 md:gap-16 items-start">
           {/* LEFT — Portrait block */}
           <FadeUp className="md:col-span-5 relative">
-            <div className="relative aspect-[4/5] rounded-[28px] overflow-hidden bg-gradient-to-br from-[#FBEAF0] via-[#F6DCE5] to-[#EFC4D4] border border-[#F3D4DF] shadow-[0_30px_60px_-25px_rgba(180,60,100,0.30)]">
-              <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/60 blur-3xl" />
-              <div className="absolute bottom-0 left-0 w-56 h-56 rounded-full bg-rose-accent/15 blur-3xl" />
+            <div className="relative aspect-[4/5] rounded-[28px] overflow-hidden border border-[#F3D4DF] shadow-[0_30px_60px_-25px_rgba(180,60,100,0.30)]">
+              {/* profile photo */}
+              <img
+                src="/images/profile.jpg"
+                alt="Afrin Ayyubkhan — UI/UX Designer"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+
+              {/* soft gradient overlay for text readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
 
               <motion.div
                 animate={{ rotate: [0, 8, -4, 0] }}
                 transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute top-5 right-5 text-rose-accent/80"
+                className="absolute top-5 right-5 text-white/80 z-10"
               >
                 <Flower2 size={24} />
               </motion.div>
 
-              {/* monogram + signature */}
-              <div className="absolute inset-0 flex flex-col items-start justify-between p-7">
-                <div className="text-[10px] uppercase tracking-[0.26em] text-charcoal/60">
+              {/* name + signature overlay */}
+              <div className="absolute inset-0 flex flex-col items-start justify-between p-7 z-10">
+                <div className="text-[10px] uppercase tracking-[0.26em] text-white/80">
                   Portrait
                   <br />
-                  <span className="text-rose-accent">· 2026</span>
+                  <span className="text-white/60">· 2026</span>
                 </div>
-                <span className="font-editorial text-[9.5rem] md:text-[11rem] leading-[0.8] text-rose-accent drop-shadow-[0_6px_30px_rgba(180,60,100,0.2)]">
-                  Aa
-                </span>
-                <div className="self-end font-editorial text-xl text-charcoal/80">— Afrin Ayyubkhan</div>
+                <div className="self-end font-editorial text-xl text-white/90">— Afrin Ayyubkhan</div>
               </div>
             </div>
 

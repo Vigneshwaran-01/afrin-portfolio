@@ -1,7 +1,8 @@
 'use client';
 
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { motion, useMotionValue, useTransform, useSpring, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SectionHeading } from './Section';
 
 const projects = [
@@ -12,6 +13,12 @@ const projects = [
     tools: ['Figma', 'Photoshop', 'Illustrator'],
     description:
       'End-to-end mobile app design for a skincare brand — onboarding, product discovery, and a streamlined 3-step checkout. 40+ screens, 87% task completion in usability testing.',
+    highlights: [
+      'Designed full onboarding flow with personalised skin-type quiz',
+      'Built reusable component library with 60+ design tokens',
+      'Conducted 2 rounds of usability testing with 12 participants',
+      'Reduced checkout abandonment through 3-step streamlined flow',
+    ],
     metrics: [
       { k: 'Screens', v: '40+' },
       { k: 'Task completion', v: '87%' },
@@ -23,6 +30,7 @@ const projects = [
     year: '2025',
     role: 'Product & Visual',
     kind: 'phone',
+    slides: ['/images/glowkit-1.png', '/images/glowkit-2.png'],
   },
   {
     name: 'Voyage',
@@ -31,6 +39,12 @@ const projects = [
     tools: ['Figma', 'Photoshop', 'Adobe XD'],
     description:
       'AI-powered travel planning app for India tourism with a personalised itinerary builder. 50+ screens, 2 rounds of usability testing, 40% reduction in task error rate.',
+    highlights: [
+      'Integrated AI-powered itinerary builder with smart suggestions',
+      'Created interactive map-based destination discovery experience',
+      'Achieved 40% reduction in task error rate after iteration',
+      'Designed for 50+ screens across booking, planning & reviews',
+    ],
     metrics: [
       { k: 'Screens', v: '50+' },
       { k: 'Error reduction', v: '40%' },
@@ -42,6 +56,7 @@ const projects = [
     year: '2025',
     role: 'UX Research & UI',
     kind: 'phone',
+    slides: ['/images/voyage-1.png', '/images/voyage-2.png'],
   },
   {
     name: 'MedTrack',
@@ -50,6 +65,12 @@ const projects = [
     tools: ['Figma', 'Framer'],
     description:
       'Responsive dashboard for patients and healthcare providers to monitor vitals, medications and appointments. WCAG 2.1 AA compliant with live data visualisations.',
+    highlights: [
+      'WCAG 2.1 AA compliant — fully accessible dashboard design',
+      'Live data visualisations for vitals, meds & appointments',
+      'Responsive across desktop, tablet and mobile breakpoints',
+      'Designed reusable chart components with Framer prototyping',
+    ],
     metrics: [
       { k: 'Accessibility', v: 'AA' },
       { k: 'Platform', v: 'Web' },
@@ -61,12 +82,28 @@ const projects = [
     year: '2026',
     role: 'Product Designer',
     kind: 'browser',
+    slides: ['/images/medtrack-1.png', '/images/medtrack-2.png'],
   },
 ];
 
-/* -- Mock device preview: pure CSS phone OR browser -- */
-function DeviceMock({ p }) {
-  // parallax tilt on pointer move (smooth, GPU)
+/* ── Image Slideshow with tilt effect ── */
+function ProjectSlideshow({ p }) {
+  const [current, setCurrent] = useState(0);
+  const total = p.slides.length;
+
+  // Auto-play
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % total);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [total]);
+
+  const goTo = useCallback((idx) => setCurrent(idx), []);
+  const prev = useCallback(() => setCurrent((c) => (c - 1 + total) % total), [total]);
+  const next = useCallback(() => setCurrent((c) => (c + 1) % total), [total]);
+
+  // parallax tilt on pointer move
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
   const sRx = useSpring(rx, { stiffness: 140, damping: 18, mass: 0.4 });
@@ -88,23 +125,73 @@ function DeviceMock({ p }) {
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={{ rotateX, rotateY, transformStyle: 'preserve-3d', perspective: 1000 }}
-      className={`relative aspect-[4/3] md:aspect-[5/4] rounded-[28px] bg-gradient-to-br ${p.accent} overflow-hidden tilt-hover`}
+      className={`relative aspect-[4/3] md:aspect-[5/4] rounded-[28px] bg-gradient-to-br ${p.accent} overflow-hidden tilt-hover group/slide`}
     >
       {/* ambient blobs */}
       <div className="absolute -top-10 -right-10 w-52 h-52 rounded-full bg-white/50 blur-3xl" />
       <div className="absolute bottom-0 left-10 w-44 h-44 rounded-full bg-rose-accent/15 blur-3xl" />
 
       {/* huge italic number in background */}
-      <span className="absolute left-5 top-3 font-editorial text-[7rem] md:text-[9rem] leading-none text-white/60 select-none">
+      <span className="absolute left-5 top-3 font-editorial text-[7rem] md:text-[9rem] leading-none text-white/30 select-none z-0">
         {p.number}
       </span>
 
       {/* shimmer pass */}
       <div className="shimmer" />
 
-      {/* device */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        {p.kind === 'phone' ? <PhoneMock accent={p.deviceAccent} /> : <BrowserMock accent={p.deviceAccent} />}
+      {/* Slide images */}
+      <div className="absolute inset-0 z-[1]">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current}
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+            className="absolute inset-0"
+          >
+            <img
+              src={p.slides[current]}
+              alt={`${p.name} — slide ${current + 1}`}
+              className="w-full h-full object-cover"
+              style={{ transform: 'translateZ(20px)' }}
+            />
+            {/* soft overlay for readability on edges */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Navigation arrows — show on hover */}
+      <button
+        onClick={prev}
+        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 flex items-center justify-center text-charcoal/70 opacity-0 group-hover/slide:opacity-100 transition-opacity hover:bg-white hover:text-charcoal"
+        aria-label="Previous slide"
+      >
+        <ChevronLeft size={16} />
+      </button>
+      <button
+        onClick={next}
+        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 h-9 w-9 rounded-full bg-white/80 backdrop-blur-sm border border-white/60 flex items-center justify-center text-charcoal/70 opacity-0 group-hover/slide:opacity-100 transition-opacity hover:bg-white hover:text-charcoal"
+        aria-label="Next slide"
+      >
+        <ChevronRight size={16} />
+      </button>
+
+      {/* Dot indicators */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
+        {p.slides.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => goTo(idx)}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              idx === current
+                ? 'w-6 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.2)]'
+                : 'w-2 bg-white/60 hover:bg-white/80'
+            }`}
+            aria-label={`Go to slide ${idx + 1}`}
+          />
+        ))}
       </div>
 
       {/* floating pill */}
@@ -113,79 +200,6 @@ function DeviceMock({ p }) {
         Case Study · {p.year}
       </div>
     </motion.div>
-  );
-}
-
-function PhoneMock({ accent }) {
-  return (
-    <div
-      style={{ transform: 'translateZ(30px)' }}
-      className="relative w-[44%] max-w-[220px] aspect-[9/19] rounded-[32px] bg-white shadow-[0_20px_60px_-20px_rgba(180,60,100,0.4),0_8px_20px_-8px_rgba(44,44,42,0.2)] p-2.5"
-    >
-      <div className="absolute left-1/2 -translate-x-1/2 top-2 h-1.5 w-16 rounded-full bg-charcoal/10" />
-      <div className="h-full w-full rounded-[22px] bg-[#FBEAF0] overflow-hidden relative">
-        {/* header */}
-        <div className="absolute inset-x-0 top-0 h-12 flex items-end px-3 pb-1.5">
-          <div className="h-1.5 w-10 rounded-full bg-white/70" />
-        </div>
-        {/* hero card */}
-        <div className="absolute inset-x-3 top-12 h-[38%] rounded-2xl" style={{ background: `linear-gradient(135deg, ${accent}, #2C2C2A)` }}>
-          <div className="p-2.5">
-            <div className="h-1 w-10 rounded-full bg-white/70" />
-            <div className="mt-1.5 h-1 w-16 rounded-full bg-white/50" />
-          </div>
-        </div>
-        {/* grid */}
-        <div className="absolute inset-x-3 top-[55%] grid grid-cols-2 gap-2">
-          {[0,1,2,3].map((i) => (
-            <div key={i} className="aspect-square rounded-xl bg-white/80">
-              <div className="h-full w-full flex items-end p-1.5">
-                <div className="h-1 w-6 rounded-full" style={{ background: accent, opacity: 0.7 }} />
-              </div>
-            </div>
-          ))}
-        </div>
-        {/* bottom bar */}
-        <div className="absolute inset-x-3 bottom-2 h-5 rounded-full bg-white flex items-center justify-around px-2">
-          {[0,1,2,3].map((i) => (
-            <span key={i} className="h-1 w-1 rounded-full" style={{ background: i === 0 ? accent : '#2C2C2A33' }} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function BrowserMock({ accent }) {
-  return (
-    <div
-      style={{ transform: 'translateZ(30px)' }}
-      className="relative w-[78%] md:w-[72%] max-w-[520px] aspect-[16/10] rounded-2xl bg-white shadow-[0_20px_60px_-20px_rgba(180,60,100,0.4),0_8px_20px_-8px_rgba(44,44,42,0.15)] overflow-hidden border border-warm"
-    >
-      {/* chrome */}
-      <div className="h-7 px-3 flex items-center gap-1.5 border-b border-warm bg-[#FDFAF7]">
-        <span className="h-2 w-2 rounded-full bg-[#F5C2CF]" />
-        <span className="h-2 w-2 rounded-full bg-[#F3D7DF]" />
-        <span className="h-2 w-2 rounded-full bg-[#EFE6E0]" />
-        <span className="ml-3 h-2 w-24 rounded-full bg-[#F4EAE4]" />
-      </div>
-      {/* content */}
-      <div className="grid grid-cols-12 gap-2 p-3 h-[calc(100%-28px)]">
-        <div className="col-span-3 rounded-lg bg-[#FBEAF0] p-2 space-y-1.5">
-          {[0,1,2,3,4].map((i) => (
-            <div key={i} className="h-1.5 rounded-full" style={{ width: `${70 - i*8}%`, background: i===0 ? accent : 'rgba(44,44,42,0.15)' }} />
-          ))}
-        </div>
-        <div className="col-span-9 grid grid-rows-6 gap-2">
-          <div className="row-span-2 rounded-lg" style={{ background: `linear-gradient(135deg, ${accent}, #2C2C2A)` }} />
-          <div className="row-span-4 grid grid-cols-3 gap-2">
-            <div className="rounded-lg bg-[#F6DCE5]" />
-            <div className="rounded-lg bg-[#FDEEF3]" />
-            <div className="rounded-lg bg-[#FBEAF0]" />
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -228,6 +242,18 @@ function ProjectRow({ p, i, total }) {
           {p.description}
         </p>
 
+        {/* bullet point highlights */}
+        {p.highlights && (
+          <ul className="mt-4 space-y-2 max-w-lg">
+            {p.highlights.map((h, idx) => (
+              <li key={idx} className="flex items-start gap-2.5 text-[13px] md:text-sm text-charcoal/65 leading-snug">
+                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-rose-accent/70 shrink-0" />
+                {h}
+              </li>
+            ))}
+          </ul>
+        )}
+
         {/* metrics strip */}
         <div className="mt-7 grid grid-cols-3 gap-3 max-w-md">
           {p.metrics.map((m) => (
@@ -252,9 +278,9 @@ function ProjectRow({ p, i, total }) {
         </div>
       </div>
 
-      {/* visual */}
+      {/* visual — now with real project images */}
       <div className={`md:col-span-7 ${reverse ? 'md:order-1' : 'md:order-2'}`}>
-        <DeviceMock p={p} />
+        <ProjectSlideshow p={p} />
       </div>
     </motion.article>
   );
@@ -266,7 +292,7 @@ export default function Projects() {
       <div className="max-w-6xl mx-auto px-6 md:px-10">
         <SectionHeading
           eyebrow="Selected Work"
-          title="Projects I’m"
+          title="Projects I'm"
           italic="proud of."
           description="A small selection of recent work across e-commerce, travel and healthcare — each shaped by research, iteration and care."
           index="(02)"
