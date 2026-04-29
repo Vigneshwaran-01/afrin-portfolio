@@ -126,7 +126,9 @@ export default function Hero() {
                 </span>
               </a>
               <a
-                href="#contact"
+                href="https://drive.google.com/file/d/1kKH6Anlnxu82AjHiQxtLsWj6t4Qemce3/view?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[#E9D7DC] text-charcoal text-sm font-medium hover:bg-blush transition-colors"
               >
                 <Download size={15} /> Download Resume
@@ -140,43 +142,42 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-              className="relative aspect-[4/5] rounded-[28px] overflow-hidden bg-gradient-to-br from-[#FBEAF0] via-[#F6DCE5] to-[#F1C8D6] border border-[#F3D4DF] shadow-[0_30px_60px_-25px_rgba(180,60,100,0.35)]"
+              className="relative aspect-[4/5] rounded-[28px] overflow-hidden border border-[#F3D4DF] shadow-[0_30px_60px_-25px_rgba(180,60,100,0.35)]"
             >
-              {/* inner soft shapes */}
-              <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/60 blur-3xl" />
-              <div className="absolute bottom-0 left-0 w-52 h-52 rounded-full bg-rose-accent/15 blur-3xl" />
+              {/* profile photo */}
+              <img
+                src="/images/profile.jpg"
+                alt="Afrin Ayyubkhan — UI/UX Designer"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+
+              {/* soft gradient overlay at bottom for text readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
 
               {/* flower icon top */}
               <motion.div
                 animate={{ rotate: [0, 6, -2, 0] }}
                 transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute top-5 right-5 text-rose-accent/80"
+                className="absolute top-5 right-5 text-white/80 z-10"
               >
                 <Flower2 size={28} />
               </motion.div>
 
-              {/* monogram */}
-              <div className="absolute inset-0 flex items-center justify-center select-none">
-                <span className="font-editorial text-[10rem] md:text-[11rem] leading-none text-rose-accent drop-shadow-[0_6px_30px_rgba(180,60,100,0.25)]">
-                  Aa
-                </span>
-              </div>
-
               {/* signature */}
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
-                <div className="text-[10px] uppercase tracking-[0.26em] text-charcoal/60">
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between z-10">
+                <div className="text-[10px] uppercase tracking-[0.26em] text-white/80">
                   Designer
                   <br />
                   & Storyteller
                 </div>
-                <div className="font-editorial text-xl text-charcoal/80">— Afrin</div>
+                <div className="font-editorial text-xl text-white/90">— Afrin</div>
               </div>
 
               {/* star accent */}
               <motion.div
                 animate={{ rotate: [0, 360] }}
                 transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-                className="absolute top-6 left-6 text-rose-accent"
+                className="absolute top-6 left-6 text-white/80 z-10"
               >
                 <Star size={14} fill="currentColor" />
               </motion.div>
